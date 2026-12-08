@@ -1328,23 +1328,30 @@
             }
         }
 
+        /* Progressive enhancement: cards start hidden only when the observer is active. */
         @media screen and (prefers-reduced-motion: no-preference) {
-            @keyframes catalogue-reveal {
-                from {
-                    opacity: 0;
-                    translate: 0 16px;
-                }
 
-                to {
-                    opacity: 1;
-                    translate: 0 0;
-                }
+            #models>.card.scroll-reveal,
+            #buying-guide .guide-card.scroll-reveal {
+                opacity: 1;
+                translate: 0 0;
+                transition: opacity .7s ease-out,
+                    translate .7s cubic-bezier(.2, .75, .25, 1),
+                    transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+                transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
             }
 
-            #models>.card.card-reveal,
-            #buying-guide .guide-card.card-reveal {
-                animation: catalogue-reveal .55s cubic-bezier(.2, .75, .25, 1) both;
-                animation-delay: var(--reveal-delay, 0ms);
+            #models>.card.scroll-reveal:not(.is-visible),
+            #buying-guide .guide-card.scroll-reveal:not(.is-visible) {
+                opacity: 0;
+                translate: 0 28px;
+            }
+
+            #models>.card.scroll-reveal:focus-within,
+            #buying-guide .guide-card.scroll-reveal:focus-within {
+                opacity: 1;
+                translate: 0 0;
+                transition-delay: 0ms;
             }
         }
 
@@ -1370,6 +1377,86 @@
                 transform: none !important;
             }
         }
+
+
+        /* Inline Lucide icons. No extra network requests or packages. */
+        .lucide {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+            vertical-align: -.14em;
+        }
+
+        @media screen {
+
+            .nav-links a,
+            .filter,
+            .primary,
+            .secondary {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .nav-links .lucide,
+            .filter .lucide {
+                width: 15px;
+                height: 15px;
+            }
+
+            .print .lucide {
+                width: 18px;
+                height: 18px;
+            }
+
+            .search .lucide {
+                width: 17px;
+                height: 17px;
+            }
+
+            .battery span,
+            .spec-label,
+            .buy strong {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .battery span .lucide,
+            .spec-label .lucide,
+            .buy strong .lucide {
+                width: 14px;
+                height: 14px;
+            }
+
+            .stat span {
+                display: flex;
+                gap: 5px;
+                align-items: center;
+            }
+
+            .primary .lucide,
+            .secondary .lucide {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        @media print {
+            .lucide {
+                display: none !important;
+            }
+
+            #print-edition .card,
+            #print-edition .guide-card {
+                opacity: 1 !important;
+                translate: none !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -1381,9 +1468,27 @@
                     src="https://unv-ledmodules.com/partner/2.png" /><span
                     class="logo-text">LOVOSIS<small>TECHNOLOGY</small></span></a>
             <div class="nav-title">Wear OS smartwatch catalogue</div>
-            <nav aria-label="Main navigation" class="nav-links"><a href="#catalogue">All watches</a><a
-                    href="#buying-guide">Buying guide</a><a href="https://lovosis.com/" rel="noopener"
-                    target="_blank">Lovosis website ↗</a></nav>
+            <nav aria-label="Main navigation" class="nav-links"><a href="#catalogue"><svg
+                        xmlns="http://www.w3.org/2000/svg" class="lucide lucide-watch" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="6" />
+                        <polyline points="12 10 12 12 13 13" />
+                        <path
+                            d="m9.1 6.5.5-3.2A1.5 1.5 0 0 1 11.1 2h1.8a1.5 1.5 0 0 1 1.5 1.3l.5 3.2m-5.8 11 .5 3.2a1.5 1.5 0 0 0 1.5 1.3h1.8a1.5 1.5 0 0 0 1.5-1.3l.5-3.2" />
+                    </svg> All watches</a><a href="#buying-guide"><svg xmlns="http://www.w3.org/2000/svg"
+                        class="lucide lucide-book-open" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true" focusable="false">
+                        <path
+                            d="M12 7v14M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 3 5 5 0 0 1 5-3h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z" />
+                    </svg> Buying guide</a><a href="https://lovosis.com/" rel="noopener" target="_blank"><svg
+                        xmlns="http://www.w3.org/2000/svg" class="lucide lucide-globe" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" />
+                    </svg> Lovosis website</a></nav>
         </div>
     </header>
     <section class="hero" style="
@@ -1419,12 +1524,24 @@
             <div class="stats">
                 <div class="stat">
                     <strong>16</strong>
-                    <span>Watch models</span>
+                    <span><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-watch" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="6" />
+                            <polyline points="12 10 12 12 13 13" />
+                            <path
+                                d="m9.1 6.5.5-3.2A1.5 1.5 0 0 1 11.1 2h1.8a1.5 1.5 0 0 1 1.5 1.3l.5 3.2m-5.8 11 .5 3.2a1.5 1.5 0 0 0 1.5 1.3h1.8a1.5 1.5 0 0 0 1.5-1.3l.5-3.2" />
+                        </svg> Watch models</span>
                 </div>
 
                 <div class="stat">
                     <strong>6</strong>
-                    <span>Global brands</span>
+                    <span><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-globe" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" />
+                        </svg> Global brands</span>
                 </div>
             </div>
         </div>
@@ -1436,26 +1553,36 @@
                 <p aria-live="polite" id="count">Showing 16 of 16 models</p>
             </div>
             <button class="print" type="button" onclick="window.print()" aria-label="Print catalogue or save as PDF">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                    <path d="M6 14h12v7H6zM18 12h.01" />
+                <svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-printer" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path
+                        d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3h12v6M6 14h12v8H6zM18 12h.01" />
                 </svg>
                 <span>Print catalogue / Save as PDF</span>
             </button>
         </div>
         <div class="controls">
             <div aria-label="Filter by brand" class="filters"><button aria-pressed="true" class="filter"
-                    data-brand="all">All brands</button><button aria-pressed="false" class="filter"
+                    data-brand="all"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-grid-2x2" width="24"
+                        height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                    </svg> All brands</button><button aria-pressed="false" class="filter"
                     data-brand="samsung">Samsung</button><button aria-pressed="false" class="filter"
                     data-brand="google">Google</button><button aria-pressed="false" class="filter"
                     data-brand="oneplus">OnePlus</button><button aria-pressed="false" class="filter"
                     data-brand="xiaomi">Xiaomi</button><button aria-pressed="false" class="filter"
                     data-brand="oppo">OPPO</button><button aria-pressed="false" class="filter"
-                    data-brand="mobvoi">Mobvoi</button></div><label class="search"><svg aria-hidden="true" fill="none"
-                    height="17" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="17">
-                    <circle cx="10" cy="10" r="6"></circle>
-                    <path d="m15 15 5 5"></path>
+                    data-brand="mobvoi">Mobvoi</button></div><label class="search"><svg
+                    xmlns="http://www.w3.org/2000/svg" class="lucide lucide-search" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
                 </svg><input aria-label="Search smartwatch models" id="search"
                     placeholder="Search brand, model or feature…" type="search" /></label>
         </div>
@@ -1474,23 +1601,60 @@
                 <div class="details">
                     <h3>Galaxy Watch9</h3>
                     <p class="tag">Everyday flagship</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>30 h with AOD</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>30 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>40 / 44 mm • aluminum</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Snapdragon Wear Elite</li>
                             <li>Samsung Health</li>
                             <li>390 / 445 mAh</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Best with a Galaxy phone.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Best with a Galaxy phone.</div>
                     <div class="links"><a class="primary"
                             href="https://www.samsung.com/sg/mobile/mobile-phone-buying-guide/galaxy-watch9-vs-watch-ultra2-comparison/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://samsungstore.bg/image/cache/catalog/2_novi_produkti/Watch/watch%209%2044mm/sm-l350_002_front2_graphite_260504-1500x1500w.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="samsung">
@@ -1507,23 +1671,60 @@
                 <div class="details">
                     <h3>Galaxy Watch Ultra2</h3>
                     <p class="tag">Outdoor flagship</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>60 h with AOD</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>60 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>47 mm • titanium</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>800 mAh</li>
                             <li>5,000-nit display</li>
                             <li>10 ATM and IP69K</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>For outdoor sports and endurance.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>For outdoor sports and endurance.</div>
                     <div class="links"><a class="primary"
                             href="https://www.samsungmobilepress.com/articles/new-galaxy-watch-ultra2-watch9-health-companions"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://www.jbhifi.com.au/cdn/shop/files/904722-Product-0-I-639203658005764061.jpg?v=1784769186"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="samsung">
@@ -1541,22 +1742,59 @@
                 <div class="details">
                     <h3>Galaxy Watch8 Classic</h3>
                     <p class="tag">Traditional premium</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>30 h with AOD</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>30 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>46 mm • stainless steel</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Physical rotating bezel</li>
                             <li>Super AMOLED</li>
                             <li>BT / LTE versions</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Best for business-style wear.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Best for business-style wear.</div>
                     <div class="links"><a class="primary" href="https://www.samsung.com/us/watches/compare/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_watch8_classic_den_1_b9432d2763.png"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="google">
@@ -1573,11 +1811,29 @@
                 <div class="details">
                     <h3>Pixel Watch 5</h3>
                     <p class="tag">Google-first flagship</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>41 / 45 mm • aluminum</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Wear OS 7</li>
                             <li>64 GB</li>
@@ -1585,12 +1841,31 @@
                             <li>5 ATM</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Check UAE import warranty and LTE.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Check UAE import warranty and LTE.</div>
                     <div class="links"><a class="primary"
                             href="https://support.google.com/googlepixelwatch/answer/12651869?hl=en-UK"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://m.media-amazon.com/images/I/71aH4kM0WpL.jpg" rel="noopener noreferrer"
-                            target="_blank">Original photo ↗</a></div>
+                            target="_blank"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-image"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="google">
@@ -1607,11 +1882,29 @@
                 <div class="details">
                     <h3>Pixel Watch 4</h3>
                     <p class="tag">Previous-generation premium</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>41 / 45 mm • aluminum</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Actua 360 AMOLED</li>
                             <li>Fitbit</li>
@@ -1619,13 +1912,32 @@
                             <li>optional LTE</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Consider if its features meet your needs.
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Consider if its features meet your needs.
                     </div>
                     <div class="links"><a class="primary"
                             href="https://store.google.com/product/pixel_watch_4_specs?hl=en-US"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://cdn.centralpoint.be/objects/multimedia/7/743/3718177_148478470_smartwatches-google-pixel-watch-4-ga10849-eu.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oneplus">
@@ -1642,23 +1954,60 @@
                 <div class="details">
                     <h3>Watch 4</h3>
                     <p class="tag">Battery-focused flagship</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>47.4 mm • titanium alloy</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Dual-chip design</li>
                             <li>Gemini</li>
                             <li>up to 16 days power saver</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Excellent endurance; confirm UAE warranty.
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Excellent endurance; confirm UAE warranty.
                     </div>
                     <div class="links"><a class="primary" href="https://www.oneplus.com/global/oneplus-watch-4"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t04/23/oneplus/oneplus_watch_4_001.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oneplus">
@@ -1675,24 +2024,61 @@
                 <div class="details">
                     <h3>Watch 3</h3>
                     <p class="tag">Premium smartwatch</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode (46 mm)</strong>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>5 days smart mode (46 mm)</strong>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>46 mm class; 43 mm variant</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Dual-engine platform</li>
                             <li>over 100 sports modes</li>
                             <li>crown</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>43 mm model has different battery life.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>43 mm model has different battery life.</div>
                     <div class="links"><a class="primary"
                             href="https://www.oneplus.com/global/press/press-release/oneplus-unveils-its-latest-flagship-smartwatch-oneplus-watch-3"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://content.rozetka.com.ua/goods/images/big/644472921.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oneplus">
@@ -1709,23 +2095,60 @@
                 <div class="details">
                     <h3>Watch 2R</h3>
                     <p class="tag">Previous-generation model</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>100 h smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>100 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>Round aluminum case</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Wear OS 4 + RTOS at launch</li>
                             <li>32 GB</li>
                             <li>dual-band GPS</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Check remaining software support and
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Check remaining software support and
                         warranty.</div>
                     <div class="links"><a class="primary" href="https://www.oneplus.com/global/oneplus-watch-2r/specs"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://image01-in.oneplus.net/media/202407/10/b78203e9c64a4a9b3af8caecf56f3e88.png"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="xiaomi">
@@ -1741,11 +2164,29 @@
                 <div class="details">
                     <h3>Watch 5</h3>
                     <p class="tag">Long-battery flagship</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>6 days smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>6 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>47 mm • 1.54-inch AMOLED</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>930 mAh</li>
                             <li>32 GB</li>
@@ -1753,11 +2194,30 @@
                             <li>5 ATM</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Strong battery-first alternative.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Strong battery-first alternative.</div>
                     <div class="links"><a class="primary" href="https://www.mi.com/global/product/xiaomi-watch-5/specs/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://www.tpd.sk/files/Xiaomi%20Watch%205.png" rel="noopener noreferrer"
-                            target="_blank">Original photo ↗</a></div>
+                            target="_blank"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-image"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="xiaomi">
@@ -1774,11 +2234,29 @@
                 <div class="details">
                     <h3>Watch 2 Pro</h3>
                     <p class="tag">Premium older model</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>65 h BT / 55 h LTE</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>65 h BT / 55 h LTE</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>1.43-inch AMOLED</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>495 mAh</li>
                             <li>32 GB</li>
@@ -1786,12 +2264,31 @@
                             <li>5 ATM</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Check remaining software support.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Check remaining software support.</div>
                     <div class="links"><a class="primary"
                             href="https://www.mi.com/global/product/xiaomi-watch-2-pro/specs/" rel="noopener noreferrer"
-                            target="_blank">Official specifications ↗</a><a class="secondary"
+                            target="_blank"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-external-link"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://i02.appmifile.com/197_item_my/07/11/2024/81PbWWqgKDBDorh525uecKaGZD21FGSoCeR.png?q=85&amp;thumb=1"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="xiaomi">
@@ -1808,22 +2305,59 @@
                 <div class="details">
                     <h3>Watch 2</h3>
                     <p class="tag">Everyday Wear OS</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>65 h typical use</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>65 h typical use</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>Round • 495 mAh</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>32 GB</li>
                             <li>Snapdragon W5+ platform</li>
                             <li>5 ATM</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Consider for everyday smartwatch use.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Consider for everyday smartwatch use.</div>
                     <div class="links"><a class="primary" href="https://www.mi.com/ae-en/product/xiaomi-watch-2/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://mi-home.lt/cdn/shop/files/image_2024-03-06_12-49-31.png?v=1746168258&amp;width=900"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oppo">
@@ -1840,22 +2374,59 @@
                 <div class="details">
                     <h3>Watch X3</h3>
                     <p class="tag">Newer premium UAE option</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>Titanium • 43 g (body)</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>646 mAh</li>
                             <li>dual-engine architecture</li>
                             <li>16 days saver</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Newer alternative to the Watch X2.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Newer alternative to the Watch X2.</div>
                     <div class="links"><a class="primary" href="https://www.oppo.com/ae/accessories/watch-x3/specs/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://www.courts.com.sg/media/catalog/product/i/p/ip220484_00.jpg?bg-color=255%2C255%2C255&amp;canvas=770%3A770&amp;fit=bounds&amp;height=770&amp;quality=80&amp;width=770"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oppo">
@@ -1872,22 +2443,59 @@
                 <div class="details">
                     <h3>Watch X2</h3>
                     <p class="tag">Premium endurance</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>46 mm class • round</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Wear OS 5 at launch</li>
                             <li>32 GB</li>
                             <li>16 days saver</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Choose the global Wear OS edition.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Choose the global Wear OS edition.</div>
                     <div class="links"><a class="primary" href="https://www.oppo.com/en/accessories/watch-x2/specs/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://opsg-imgcdn-eu.heytapimg.com/epb/202506/13/fZ487MP2qoVgdRz0.png?x-amz-process=image%2Fformat%2Cwebp%2Fquality%2CQ_80"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oppo">
@@ -1904,11 +2512,29 @@
                 <div class="details">
                     <h3>Watch X2 Mini</h3>
                     <p class="tag">Compact premium</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>60 h smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>60 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>43.2 mm • 1.32-inch AMOLED</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>354 mAh</li>
                             <li>32 GB</li>
@@ -1916,12 +2542,31 @@
                             <li>7 days saver</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Best for smaller wrists.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Best for smaller wrists.</div>
                     <div class="links"><a class="primary"
                             href="https://www.oppo.com/en/accessories/watch-x2-mini/specs/" rel="noopener noreferrer"
-                            target="_blank">Official specifications ↗</a><a class="secondary"
+                            target="_blank"><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-external-link"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc4/oppo-watch-x2-mini-info-3.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="oppo">
@@ -1938,22 +2583,59 @@
                 <div class="details">
                     <h3>Watch X</h3>
                     <p class="tag">Older multi-day model</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>100 h smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>100 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>Round • sapphire glass</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>Snapdragon W5 Gen 1</li>
                             <li>dual-band GPS</li>
                             <li>12 days saver</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Check update support and warranty.</div>
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Check update support and warranty.</div>
                     <div class="links"><a class="primary" href="https://www.oppo.com/en/accessories/watch-x/"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202406/17/00189060017418____1__1200x1200.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
             <article class="card" data-brand="mobvoi">
@@ -1970,23 +2652,60 @@
                 <div class="details">
                     <h3>TicWatch Pro 5 Enduro</h3>
                     <p class="tag">Dual-display endurance</p>
-                    <div class="battery"><span>Claimed battery life</span><strong>80 h smart mode</strong></div>
-                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                    <div class="battery"><span><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-battery-charging" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M22 14v-4M7 10l-2 4h4l-2 4M12 6h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6M7 6H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1" />
+                            </svg> Claimed battery life</span><strong>80 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-cpu" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <path d="M9 2v2m6-2v2M9 20v2m6-2v2M2 9h2m-2 6h2m16-6h2m-2 6h2" />
+                            </svg> Design / hardware</span>
                         <p>Round • rugged design</p>
                     </div>
-                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                    <div class="spec-block"><span class="spec-label"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-list-checks" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="m3 5 2 2 4-4M3 12l2 2 4-4M3 19l2 2 4-4M13 6h8M13 13h8M13 20h8" />
+                            </svg> Key specifications &amp; features</span>
                         <ul>
                             <li>628 mAh</li>
                             <li>low-power second display</li>
                             <li>Essential mode</li>
                         </ul>
                     </div>
-                    <div class="buy"><strong>Buying recommendation</strong>Older platform; verify software support.
+                    <div class="buy"><strong><svg xmlns="http://www.w3.org/2000/svg" class="lucide lucide-lightbulb"
+                                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4.8 12.1c1 .9 1.8 1.9 1.8 3.9h6c0-2 .8-3 1.8-3.9A7 7 0 0 0 12 2Z" />
+                            </svg> Buying recommendation</strong>Older platform; verify software support.
                     </div>
                     <div class="links"><a class="primary" href="https://www.mobvoi.com/products/ticwatchpro5enduro"
-                            rel="noopener noreferrer" target="_blank">Official specifications ↗</a><a class="secondary"
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-external-link" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path
+                                    d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg> Official specifications</a><a class="secondary"
                             href="https://kainos-img.dgn.lt/photos2_25_419695305/mobvoi-ticwatch-pro-5-enduro-black.jpg"
-                            rel="noopener noreferrer" target="_blank">Original photo ↗</a></div>
+                            rel="noopener noreferrer" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                                class="lucide lucide-image" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <rect width="18" height="18" x="3" y="3" rx="2" />
+                                <circle cx="9" cy="9" r="2" />
+                                <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                            </svg> Original photo</a></div>
                 </div>
             </article>
         </div>
@@ -2180,21 +2899,33 @@
 
 
     <script>
-        // Reveal cards once as they enter the viewport; no hidden content if JS is unavailable.
+        // Fade in on first entry into the viewport; filtering remains supported.
         (() => {
             if (!('IntersectionObserver' in window) ||
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const targets = document.querySelectorAll('#models > .card, #buying-guide .guide-card');
+            const targets = [...document.querySelectorAll('#models > .card, #buying-guide .guide-card')];
             const observer = new IntersectionObserver(entries => {
                 let stagger = 0;
                 for (const entry of entries) {
                     if (!entry.isIntersecting) continue;
-                    entry.target.style.setProperty('--reveal-delay', `${Math.min(stagger++, 3) * 65}ms`);
-                    entry.target.classList.add('card-reveal');
-                    observer.unobserve(entry.target);
+                    reveal(entry.target, Math.min(stagger++, 3) * 90);
                 }
-            }, { threshold: 0.12 });
-            targets.forEach(card => observer.observe(card));
+            }, { threshold: 0.10, rootMargin: '0px 0px -20px 0px' });
+            function reveal(card, delay = 0) {
+                card.style.setProperty('--reveal-delay', `${delay}ms`);
+                card.classList.add('is-visible');
+                observer.unobserve(card);
+            }
+            targets.forEach(card => {
+                card.classList.add('scroll-reveal');
+                card.addEventListener('focusin', () => reveal(card));
+            });
+            // Establish the initial opacity before observing, including cards visible at load.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                targets.forEach(card => {
+                    if (!card.classList.contains('is-visible')) observer.observe(card);
+                });
+            }));
         })();
     </script>
 

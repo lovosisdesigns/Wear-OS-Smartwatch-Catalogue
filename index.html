@@ -2681,7 +2681,7 @@
     <footer class="footer">
         <div class="wrap"><span><strong>Lovosis Technology</strong> · Wear OS smartwatch catalogue
                 2026</span><span>Product trademarks and photographs belong to their respective owners. <a
-                    href="https://lovosis.com/" rel="noopener" target="_blank">lovosis.com ↗</a></span></div>
+                    href="https://lovosis.com/" rel="noopener" target="_blank">lovosis.com</a></span></div>
     </footer>
     <script>
         const filters = [...document.querySelectorAll('.filter')]; const cards = [...document.querySelectorAll('.card')]; const search = document.getElementById('search'); let active = 'all'; function update() { const q = search.value.trim().toLowerCase(); let visible = 0; cards.forEach(card => { const match = (active === 'all' || card.dataset.brand === active) && card.textContent.toLowerCase().includes(q); card.hidden = !match; if (match) visible++ }); document.getElementById('count').textContent = `Showing ${visible} of ${cards.length} models`; document.getElementById('empty').hidden = visible !== 0; } filters.forEach(button => button.addEventListener('click', () => { active = button.dataset.brand; filters.forEach(b => b.setAttribute('aria-pressed', String(b === button))); update() })); search.addEventListener('input', update);

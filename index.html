@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Explore 16 Wear OS smartwatches across six brands with model specifications, battery life, and manufacturer product links.">
+    <title>Wear OS smartwatch catalogue | Lovosis</title>
+    <style>
+        :root {
+            --navy: #102d43;
+            --blue: #147da1;
+            --teal: #078681;
+            --ink: #173349;
+            --muted: #607486;
+            --line: #dce5eb;
+            --paper: #f3f6f8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Montserrat, Inter, Arial, sans-serif;
+            line-height: 1.55
+        }
+
+        a {
+            color: var(--blue)
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #1b9ea6;
+            outline-offset: 3px
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .wrap {
+            width: min(1320px, calc(100% - 64px));
+            margin: auto
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 3px 18px #102d4309
+        }
+
+        .nav-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            gap: 24px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0
+        }
+
+        .logo img {
+            width: 154px;
+            height: 50px;
+            object-fit: contain
+        }
+
+        .logo-text {
+            display: none;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--blue);
+            line-height: 1
+        }
+
+        .logo-text small {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #5e6870;
+            margin-top: 7px
+        }
+
+        .nav-title {
+            border-left: 1px solid var(--line);
+            padding-left: 24px;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            margin-left: auto;
+            align-items: center;
+            white-space: nowrap
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--muted)
+        }
+
+        .nav-links a:hover {
+            color: var(--blue)
+        }
+
+        .hero {
+            background: linear-gradient(112deg, #0d263b, #174a61);
+            color: white;
+            padding: 55px 0 48px
+        }
+
+        .hero-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            align-items: center
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #8cded9
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 59px);
+            line-height: 1.08;
+            letter-spacing: -1.6px;
+            max-width: 800px;
+            margin: 14px 0
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #cbdce6;
+            max-width: 690px;
+            margin: 0
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0
+        }
+
+        .stat {
+            border: 1px solid #ffffff36;
+            border-radius: 14px;
+            padding: 18px 23px;
+            min-width: 115px;
+            background: #ffffff0a
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #cbdce6
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 36px 0 16px
+        }
+
+        .section-head h2 {
+            font-size: 26px;
+            margin: 0;
+            letter-spacing: -.6px
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .controls {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .filter {
+            padding: 8px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: white;
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        .filter[aria-pressed=true] {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy)
+        }
+
+        .search {
+            flex: 1;
+            min-width: 200px;
+            max-width: 330px;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--muted)
+        }
+
+        .search input {
+            border: 0;
+            outline: 0;
+            min-width: 0;
+            width: 100%;
+            background: transparent;
+            font-size: 13px;
+            color: var(--ink)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 5px 16px #102d4306;
+            transition: box-shadow .2s
+        }
+
+        .card:hover {
+            box-shadow: 0 9px 25px #102d4314
+        }
+
+        .card[hidden] {
+            display: none
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 20px 6px
+        }
+
+        .brand {
+            font-size: 11px;
+            letter-spacing: 1.7px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--blue)
+        }
+
+        .index {
+            font-size: 11px;
+            color: #8293a1;
+            font-weight: 600
+        }
+
+        .photo {
+            height: 246px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            margin: 0 18px;
+            background: #fff;
+            position: relative;
+            overflow: hidden
+        }
+
+        .photo img {
+            height: 100%;
+            width: 100%;
+            object-fit: contain
+        }
+
+        .photo-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            flex-direction: column;
+            background: #f6f8fa;
+            color: var(--muted);
+            font-size: 13px;
+            border: 1px dashed var(--line);
+            border-radius: 9px
+        }
+
+        .photo-fallback strong {
+            color: var(--blue);
+            display: block;
+            margin: 5px
+        }
+
+        .photo-note {
+            margin: 2px 20px 0;
+            font-size: 10px;
+            color: #8192a0;
+            text-align: center
+        }
+
+        .details {
+            padding: 18px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        .details h3 {
+            font-size: 23px;
+            letter-spacing: -.6px;
+            line-height: 1.2;
+            margin: 0 0 7px
+        }
+
+        .tag {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 15px
+        }
+
+        .battery {
+            border: 1px solid #d6e9eb;
+            background: #f1f8f8;
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin-bottom: 12px
+        }
+
+        .battery span,
+        .spec-label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #537480
+        }
+
+        .battery strong {
+            font-size: 18px;
+            color: #075d68;
+            display: block;
+            margin-top: 3px;
+            line-height: 1.3
+        }
+
+        .spec-block {
+            padding: 10px 0;
+            border-bottom: 1px solid #edf1f4;
+            font-size: 13px
+        }
+
+        .spec-block p {
+            margin: 3px 0 0
+        }
+
+        .spec-block ul {
+            margin: 4px 0 0;
+            padding-left: 16px
+        }
+
+        .spec-block li {
+            margin: 3px 0
+        }
+
+        .buy {
+            font-size: 13px;
+            color: var(--ink);
+            padding: 11px 0 13px;
+            flex: 1
+        }
+
+        .buy strong {
+            display: block;
+            color: var(--blue);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto
+        }
+
+        .primary {
+            display: inline-block;
+            background: var(--navy);
+            border-radius: 8px;
+            color: white;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .primary:hover {
+            background: var(--blue)
+        }
+
+        .secondary {
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .secondary:hover {
+            text-decoration: underline
+        }
+
+        .empty {
+            padding: 36px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            color: var(--muted)
+        }
+
+        .guide {
+            margin: 40px 0
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .guide-card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px
+        }
+
+        .guide-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px
+        }
+
+        .guide-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .note {
+            font-size: 12px;
+            color: var(--muted);
+            background: white;
+            border-left: 3px solid var(--blue);
+            padding: 14px 18px;
+            margin: 22px 0 35px
+        }
+
+        .footer {
+            background: #102d43;
+            color: #c1d3df;
+            font-size: 12px;
+            padding: 26px 0
+        }
+
+        .footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none
+        }
+
+        .footer strong {
+            color: white
+        }
+
+        .print {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        @media(max-width:1080px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .hero-inner {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .nav-links {
+                gap: 12px
+            }
+
+            .nav-title {
+                font-size: 15px
+            }
+        }
+
+        @media(max-width:670px) {
+            .wrap {
+                width: calc(100% - 28px)
+            }
+
+            .nav-inner {
+                min-height: 68px;
+                gap: 12px
+            }
+
+            .logo img {
+                width: 100px;
+                height: 42px
+            }
+
+            .nav-title {
+                padding-left: 12px;
+                font-size: 14px
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            .hero {
+                padding: 36px 0
+            }
+
+            .hero h1 {
+                font-size: 36px
+            }
+
+            .grid,
+            .guide-grid {
+                grid-template-columns: 1fr
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 4px
+            }
+
+            .search {
+                max-width: none;
+                margin-left: 0;
+                min-width: 100%
+            }
+
+            .photo {
+                height: 235px
+            }
+
+            .stats {
+                width: 100%
+            }
+
+            .stat {
+                flex: 1
+            }
+
+            .controls {
+                padding: 12px
+            }
+
+            .filter {
+                font-size: 12px;
+                padding: 7px 10px
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .navbar {
+                position: static
+            }
+
+            .nav-links,
+            .controls,
+            .print {
+                display: none
+            }
+
+            .hero {
+                background: white;
+                color: var(--ink);
+                padding: 15px 0
+            }
+
+            .hero p,
+            .eyebrow,
+            .stat span {
+                color: var(--muted)
+            }
+
+            .hero h1 {
+                font-size: 30px
+            }
+
+            .stats {
+                display: none
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none
+            }
+
+            .card[hidden] {
+                display: flex
+            }
+
+            .photo {
+                height: 130px
+            }
+
+            .wrap {
+                width: 100%
+            }
+
+            .guide-card {
+                break-inside: avoid
+            }
+
+            .primary {
+                color: var(--ink);
+                background: transparent;
+                border: 1px solid var(--line)
+            }
+
+            .footer {
+                background: white;
+                color: var(--muted)
+            }
+
+            .footer strong,
+            .footer a {
+                color: var(--ink)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="wrap nav-inner"><a class="logo" href="https://lovosis.com/" target="_blank" rel="noopener"
+                aria-label="Lovosis Technology website"><img src="https://unv-ledmodules.com/partner/2.png"
+                    alt="Lovosis Technology logo"
+                    onerror="this.hidden=true;this.style.display='none';this.nextElementSibling.style.display='block'"><span
+                    class="logo-text">LOVOSIS<small>TECHNOLOGY</small></span></a>
+            <div class="nav-title">Wear OS smartwatch catalogue</div>
+            <nav class="nav-links" aria-label="Main navigation"><a href="#catalogue">All watches</a><a
+                    href="#buying-guide">Buying guide</a><a href="https://lovosis.com/" target="_blank"
+                    rel="noopener">Lovosis website ↗</a></nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="wrap hero-inner">
+            <div>
+                <div class="eyebrow">Technology buying guide · 2026</div>
+                <h1>Wear OS smartwatch catalogue</h1>
+                <p>Explore the leading Android smartwatches, compare battery life and key specifications, and find the
+                    right model for your needs.</p>
+            </div>
+            <div class="stats">
+                <div class="stat"><strong>16</strong><span>Watch models</span></div>
+                <div class="stat"><strong>6</strong><span>Global brands</span></div>
+            </div>
+        </div>
+    </section>
+    <main class="wrap" id="catalogue">
+        <div class="section-head">
+            <div>
+                <h2>Explore all smartwatches</h2>
+                <p id="count" aria-live="polite">Showing 16 of 16 models</p>
+            </div><button class="print" onclick="window.print()">Print catalogue / Save as PDF</button>
+        </div>
+        <div class="controls">
+            <div class="filters" aria-label="Filter by brand"><button class="filter" data-brand="all"
+                    aria-pressed="true">All brands</button><button class="filter" data-brand="samsung"
+                    aria-pressed="false">Samsung</button><button class="filter" data-brand="google"
+                    aria-pressed="false">Google</button><button class="filter" data-brand="oneplus"
+                    aria-pressed="false">OnePlus</button><button class="filter" data-brand="xiaomi"
+                    aria-pressed="false">Xiaomi</button><button class="filter" data-brand="oppo"
+                    aria-pressed="false">OPPO</button><button class="filter" data-brand="mobvoi"
+                    aria-pressed="false">Mobvoi</button></div><label class="search"><svg width="17" height="17"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="m15 15 5 5" />
+                </svg><input id="search" type="search" placeholder="Search brand, model or feature…"
+                    aria-label="Search smartwatch models"></label>
+        </div>
+        <div class="grid" id="models">
+            <article class="card" data-brand="samsung">
+                <div class="card-top"><span class="brand">Samsung</span><span class="index">MODEL 01</span></div><a
+                    class="photo"
+                    href="https://samsungstore.bg/image/cache/catalog/2_novi_produkti/Watch/watch%209%2044mm/sm-l350_002_front2_graphite_260504-1500x1500w.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Samsung Galaxy Watch9"><img
+                        src="https://samsungstore.bg/image/cache/catalog/2_novi_produkti/Watch/watch%209%2044mm/sm-l350_002_front2_graphite_260504-1500x1500w.jpg"
+                        alt="Samsung Galaxy Watch9 product photograph" loading="eager" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Galaxy Watch9</h3>
+                    <p class="tag">Everyday flagship</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>30 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>40 / 44 mm • aluminum</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Snapdragon Wear Elite</li>
+                            <li>Samsung Health</li>
+                            <li>390 / 445 mAh</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Best with a Galaxy phone.</div>
+                    <div class="links"><a class="primary"
+                            href="https://www.samsung.com/sg/mobile/mobile-phone-buying-guide/galaxy-watch9-vs-watch-ultra2-comparison/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://samsungstore.bg/image/cache/catalog/2_novi_produkti/Watch/watch%209%2044mm/sm-l350_002_front2_graphite_260504-1500x1500w.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="samsung">
+                <div class="card-top"><span class="brand">Samsung</span><span class="index">MODEL 02</span></div><a
+                    class="photo" href="https://storyblok.cdn.vmo2digital.co.uk/f/253875/141a4f8e83/colours-o2.png"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Samsung Galaxy Watch Ultra2"><img
+                        src="https://storyblok.cdn.vmo2digital.co.uk/f/253875/141a4f8e83/colours-o2.png"
+                        alt="Samsung Galaxy Watch Ultra2 product photograph" loading="eager"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Galaxy Watch Ultra2</h3>
+                    <p class="tag">Outdoor flagship</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>60 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>47 mm • titanium</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>800 mAh</li>
+                            <li>5,000-nit display</li>
+                            <li>10 ATM and IP69K</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>For outdoor sports and endurance.</div>
+                    <div class="links"><a class="primary"
+                            href="https://www.samsungmobilepress.com/articles/new-galaxy-watch-ultra2-watch9-health-companions"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://storyblok.cdn.vmo2digital.co.uk/f/253875/141a4f8e83/colours-o2.png"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="samsung">
+                <div class="card-top"><span class="brand">Samsung</span><span class="index">MODEL 03</span></div><a
+                    class="photo"
+                    href="https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_watch8_classic_den_1_b9432d2763.png"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Samsung Galaxy Watch8 Classic"><img
+                        src="https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_watch8_classic_den_1_b9432d2763.png"
+                        alt="Samsung Galaxy Watch8 Classic product photograph" loading="eager"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Galaxy Watch8 Classic</h3>
+                    <p class="tag">Traditional premium</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>30 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>46 mm • stainless steel</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Physical rotating bezel</li>
+                            <li>Super AMOLED</li>
+                            <li>BT / LTE versions</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Best for business-style wear.</div>
+                    <div class="links"><a class="primary" href="https://www.samsung.com/us/watches/compare/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://cdn2.fptshop.com.vn/unsafe/samsung_galaxy_watch8_classic_den_1_b9432d2763.png"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="google">
+                <div class="card-top"><span class="brand">Google</span><span class="index">MODEL 04</span></div><a
+                    class="photo"
+                    href="https://cdn.neowin.com/news/images/uploaded/2026/08/1786548448_google_pixel_watch_5_sizes_story.webp"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Google Pixel Watch 5"><img
+                        src="https://cdn.neowin.com/news/images/uploaded/2026/08/1786548448_google_pixel_watch_5_sizes_story.webp"
+                        alt="Google Pixel Watch 5 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Pixel Watch 5</h3>
+                    <p class="tag">Google-first flagship</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>41 / 45 mm • aluminum</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Wear OS 7</li>
+                            <li>64 GB</li>
+                            <li>Fitbit health features</li>
+                            <li>5 ATM</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Check UAE import warranty and LTE.</div>
+                    <div class="links"><a class="primary"
+                            href="https://support.google.com/googlepixelwatch/answer/12651869?hl=en-UK" target="_blank"
+                            rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://cdn.neowin.com/news/images/uploaded/2026/08/1786548448_google_pixel_watch_5_sizes_story.webp"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="google">
+                <div class="card-top"><span class="brand">Google</span><span class="index">MODEL 05</span></div><a
+                    class="photo"
+                    href="https://cdn.centralpoint.be/objects/multimedia/7/743/3718177_148478470_smartwatches-google-pixel-watch-4-ga10849-eu.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Google Pixel Watch 4"><img
+                        src="https://cdn.centralpoint.be/objects/multimedia/7/743/3718177_148478470_smartwatches-google-pixel-watch-4-ga10849-eu.jpg"
+                        alt="Google Pixel Watch 4 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Pixel Watch 4</h3>
+                    <p class="tag">Previous-generation premium</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>30 / 40 h with AOD</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>41 / 45 mm • aluminum</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Actua 360 AMOLED</li>
+                            <li>Fitbit</li>
+                            <li>fast charging</li>
+                            <li>optional LTE</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Buy if substantially discounted.</div>
+                    <div class="links"><a class="primary"
+                            href="https://store.google.com/product/pixel_watch_4_specs?hl=en-US" target="_blank"
+                            rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://cdn.centralpoint.be/objects/multimedia/7/743/3718177_148478470_smartwatches-google-pixel-watch-4-ga10849-eu.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oneplus">
+                <div class="card-top"><span class="brand">OnePlus</span><span class="index">MODEL 06</span></div><a
+                    class="photo"
+                    href="https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t04/23/oneplus/oneplus_watch_4_001.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OnePlus Watch 4"><img
+                        src="https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t04/23/oneplus/oneplus_watch_4_001.jpg"
+                        alt="OnePlus Watch 4 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 4</h3>
+                    <p class="tag">Battery-focused flagship</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>47.4 mm • titanium alloy</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Dual-chip design</li>
+                            <li>Gemini</li>
+                            <li>up to 16 days power saver</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Excellent endurance; confirm UAE warranty.
+                    </div>
+                    <div class="links"><a class="primary" href="https://www.oneplus.com/global/oneplus-watch-4"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://nghenhinvietnam.vn/uploads/global/tunglampv/2026/t04/23/oneplus/oneplus_watch_4_001.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oneplus">
+                <div class="card-top"><span class="brand">OnePlus</span><span class="index">MODEL 07</span></div><a
+                    class="photo"
+                    href="https://buymobile.co.nz/cdn/shop/files/OnePlusWatch3EmeraldTitanium_9162a755-1678-4d0a-8811-dc097037184f_1200x1200.jpg?v=1774660086"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OnePlus Watch 3"><img
+                        src="https://buymobile.co.nz/cdn/shop/files/OnePlusWatch3EmeraldTitanium_9162a755-1678-4d0a-8811-dc097037184f_1200x1200.jpg?v=1774660086"
+                        alt="OnePlus Watch 3 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 3</h3>
+                    <p class="tag">Premium value</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode (46 mm)</strong>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>46 mm class; 43 mm variant</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Dual-engine platform</li>
+                            <li>over 100 sports modes</li>
+                            <li>crown</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>43 mm model has different battery life.</div>
+                    <div class="links"><a class="primary"
+                            href="https://www.oneplus.com/global/press/press-release/oneplus-unveils-its-latest-flagship-smartwatch-oneplus-watch-3"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://buymobile.co.nz/cdn/shop/files/OnePlusWatch3EmeraldTitanium_9162a755-1678-4d0a-8811-dc097037184f_1200x1200.jpg?v=1774660086"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oneplus">
+                <div class="card-top"><span class="brand">OnePlus</span><span class="index">MODEL 08</span></div><a
+                    class="photo"
+                    href="https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc4/OnePlus-Watch-2R-Launch.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OnePlus Watch 2R"><img
+                        src="https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc4/OnePlus-Watch-2R-Launch.jpg"
+                        alt="OnePlus Watch 2R product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 2R</h3>
+                    <p class="tag">Affordable older model</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>100 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>Round aluminum case</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Wear OS 4 + RTOS at launch</li>
+                            <li>32 GB</li>
+                            <li>dual-band GPS</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Buy only with a good discount.</div>
+                    <div class="links"><a class="primary" href="https://www.oneplus.com/global/oneplus-watch-2r/specs"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://www.notebookcheck.com/fileadmin/Notebooks/News/_nc4/OnePlus-Watch-2R-Launch.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="xiaomi">
+                <div class="card-top"><span class="brand">Xiaomi</span><span class="index">MODEL 09</span></div><a
+                    class="photo" href="https://www.tpd.sk/files/Xiaomi%20Watch%205.png" target="_blank"
+                    rel="noopener noreferrer" aria-label="Open original photograph of Xiaomi Watch 5"><img
+                        src="https://www.tpd.sk/files/Xiaomi%20Watch%205.png" alt="Xiaomi Watch 5 product photograph"
+                        loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 5</h3>
+                    <p class="tag">Long-battery flagship</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>6 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>47 mm • 1.54-inch AMOLED</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>930 mAh</li>
+                            <li>32 GB</li>
+                            <li>dual-band GPS</li>
+                            <li>5 ATM</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Strong battery-first alternative.</div>
+                    <div class="links"><a class="primary" href="https://www.mi.com/global/product/xiaomi-watch-5/specs/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://www.tpd.sk/files/Xiaomi%20Watch%205.png" target="_blank"
+                            rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="xiaomi">
+                <div class="card-top"><span class="brand">Xiaomi</span><span class="index">MODEL 10</span></div><a
+                    class="photo"
+                    href="https://i02.appmifile.com/197_item_my/07/11/2024/81PbWWqgKDBDorh525uecKaGZD21FGSoCeR.png?q=85&amp;thumb=1"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Xiaomi Watch 2 Pro"><img
+                        src="https://i02.appmifile.com/197_item_my/07/11/2024/81PbWWqgKDBDorh525uecKaGZD21FGSoCeR.png?q=85&amp;thumb=1"
+                        alt="Xiaomi Watch 2 Pro product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 2 Pro</h3>
+                    <p class="tag">Premium older model</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>65 h BT / 55 h LTE</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>1.43-inch AMOLED</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>495 mAh</li>
+                            <li>32 GB</li>
+                            <li>dual-band GPS</li>
+                            <li>5 ATM</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Check remaining software support.</div>
+                    <div class="links"><a class="primary"
+                            href="https://www.mi.com/global/product/xiaomi-watch-2-pro/specs/" target="_blank"
+                            rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://i02.appmifile.com/197_item_my/07/11/2024/81PbWWqgKDBDorh525uecKaGZD21FGSoCeR.png?q=85&amp;thumb=1"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="xiaomi">
+                <div class="card-top"><span class="brand">Xiaomi</span><span class="index">MODEL 11</span></div><a
+                    class="photo"
+                    href="https://rimage.ripley.com.pe/home.ripley/Attachment/WOP/1/2065353439677/full_image-2065353439677.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Xiaomi Watch 2"><img
+                        src="https://rimage.ripley.com.pe/home.ripley/Attachment/WOP/1/2065353439677/full_image-2065353439677.jpg"
+                        alt="Xiaomi Watch 2 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch 2</h3>
+                    <p class="tag">Budget Wear OS</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>65 h typical use</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>Round • 495 mAh</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>32 GB</li>
+                            <li>Snapdragon W5+ platform</li>
+                            <li>5 ATM</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Consider for a lower purchase price.</div>
+                    <div class="links"><a class="primary" href="https://www.mi.com/ae-en/product/xiaomi-watch-2/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://rimage.ripley.com.pe/home.ripley/Attachment/WOP/1/2065353439677/full_image-2065353439677.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oppo">
+                <div class="card-top"><span class="brand">OPPO</span><span class="index">MODEL 12</span></div><a
+                    class="photo"
+                    href="https://www.courts.com.sg/media/catalog/product/i/p/ip220484_00.jpg?bg-color=255%2C255%2C255&amp;canvas=770%3A770&amp;fit=bounds&amp;height=770&amp;quality=80&amp;width=770"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OPPO Watch X3"><img
+                        src="https://www.courts.com.sg/media/catalog/product/i/p/ip220484_00.jpg?bg-color=255%2C255%2C255&amp;canvas=770%3A770&amp;fit=bounds&amp;height=770&amp;quality=80&amp;width=770"
+                        alt="OPPO Watch X3 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch X3</h3>
+                    <p class="tag">Newer premium UAE option</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>Titanium • 43 g (body)</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>646 mAh</li>
+                            <li>dual-engine architecture</li>
+                            <li>16 days saver</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Newer alternative to the Watch X2.</div>
+                    <div class="links"><a class="primary" href="https://www.oppo.com/ae/accessories/watch-x3/specs/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://www.courts.com.sg/media/catalog/product/i/p/ip220484_00.jpg?bg-color=255%2C255%2C255&amp;canvas=770%3A770&amp;fit=bounds&amp;height=770&amp;quality=80&amp;width=770"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oppo">
+                <div class="card-top"><span class="brand">OPPO</span><span class="index">MODEL 13</span></div><a
+                    class="photo"
+                    href="https://opsg-imgcdn-eu.heytapimg.com/epb/202506/13/fZ487MP2qoVgdRz0.png?x-amz-process=image%2Fformat%2Cwebp%2Fquality%2CQ_80"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OPPO Watch X2"><img
+                        src="https://opsg-imgcdn-eu.heytapimg.com/epb/202506/13/fZ487MP2qoVgdRz0.png?x-amz-process=image%2Fformat%2Cwebp%2Fquality%2CQ_80"
+                        alt="OPPO Watch X2 product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch X2</h3>
+                    <p class="tag">Premium endurance</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>5 days smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>46 mm class • round</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Wear OS 5 at launch</li>
+                            <li>32 GB</li>
+                            <li>16 days saver</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Choose the global Wear OS edition.</div>
+                    <div class="links"><a class="primary" href="https://www.oppo.com/en/accessories/watch-x2/specs/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://opsg-imgcdn-eu.heytapimg.com/epb/202506/13/fZ487MP2qoVgdRz0.png?x-amz-process=image%2Fformat%2Cwebp%2Fquality%2CQ_80"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oppo">
+                <div class="card-top"><span class="brand">OPPO</span><span class="index">MODEL 14</span></div><a
+                    class="photo" href="https://i.gadgets360cdn.com/large/oppo_watch_x2_mini_oppo_1744344832507.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of OPPO Watch X2 Mini"><img
+                        src="https://i.gadgets360cdn.com/large/oppo_watch_x2_mini_oppo_1744344832507.jpg"
+                        alt="OPPO Watch X2 Mini product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch X2 Mini</h3>
+                    <p class="tag">Compact premium</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>60 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>43.2 mm • 1.32-inch AMOLED</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>354 mAh</li>
+                            <li>32 GB</li>
+                            <li>stainless steel</li>
+                            <li>7 days saver</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Best for smaller wrists.</div>
+                    <div class="links"><a class="primary"
+                            href="https://www.oppo.com/en/accessories/watch-x2-mini/specs/" target="_blank"
+                            rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://i.gadgets360cdn.com/large/oppo_watch_x2_mini_oppo_1744344832507.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="oppo">
+                <div class="card-top"><span class="brand">OPPO</span><span class="index">MODEL 15</span></div><a
+                    class="photo"
+                    href="https://imagenes.elpais.com/resizer/v2/A4EGPHS3VVF7BLNWB46ZC4FWIE.jpg?auth=93624cba35031d695ce315010101991PbWWqgKDBDorh525uecKaGZD21FGSoCeR&amp;width=980"
+                    target="_blank" rel="noopener noreferrer" aria-label="Open original photograph of OPPO Watch X"><img
+                        src="https://imagenes.elpais.com/resizer/v2/A4EGPHS3VVF7BLNWB46ZC4FWIE.jpg?auth=93624cba35031d695ce315010101991PbWWqgKDBDorh525uecKaGZD21FGSoCeR&amp;width=980"
+                        alt="OPPO Watch X product photograph" loading="lazy" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>Watch X</h3>
+                    <p class="tag">Older multi-day model</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>100 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>Round • sapphire glass</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>Snapdragon W5 Gen 1</li>
+                            <li>dual-band GPS</li>
+                            <li>12 days saver</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Check update support and warranty.</div>
+                    <div class="links"><a class="primary" href="https://www.oppo.com/en/accessories/watch-x/"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://imagenes.elpais.com/resizer/v2/A4EGPHS3VVF7BLNWB46ZC4FWIE.jpg?auth=93624cba35031d695ce315010101991PbWWqgKDBDorh525uecKaGZD21FGSoCeR&amp;width=980"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+            <article class="card" data-brand="mobvoi">
+                <div class="card-top"><span class="brand">Mobvoi</span><span class="index">MODEL 16</span></div><a
+                    class="photo"
+                    href="https://kainos-img.dgn.lt/photos2_25_419695305/mobvoi-ticwatch-pro-5-enduro-black.jpg"
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label="Open original photograph of Mobvoi TicWatch Pro 5 Enduro"><img
+                        src="https://kainos-img.dgn.lt/photos2_25_419695305/mobvoi-ticwatch-pro-5-enduro-black.jpg"
+                        alt="Mobvoi TicWatch Pro 5 Enduro product photograph" loading="lazy"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span
+                        class="photo-fallback">Photo unavailable from host<strong>Open original product photo
+                            ↗</strong></span></a>
+                <p class="photo-note">Product photograph · colour may vary</p>
+                <div class="details">
+                    <h3>TicWatch Pro 5 Enduro</h3>
+                    <p class="tag">Dual-display endurance</p>
+                    <div class="battery"><span>Claimed battery life</span><strong>80 h smart mode</strong></div>
+                    <div class="spec-block"><span class="spec-label">Design / hardware</span>
+                        <p>Round • rugged design</p>
+                    </div>
+                    <div class="spec-block"><span class="spec-label">Key specifications &amp; features</span>
+                        <ul>
+                            <li>628 mAh</li>
+                            <li>low-power second display</li>
+                            <li>Essential mode</li>
+                        </ul>
+                    </div>
+                    <div class="buy"><strong>Buying recommendation</strong>Older platform; verify software support.
+                    </div>
+                    <div class="links"><a class="primary" href="https://www.mobvoi.com/products/ticwatchpro5enduro"
+                            target="_blank" rel="noopener noreferrer">Official specifications ↗</a><a class="secondary"
+                            href="https://kainos-img.dgn.lt/photos2_25_419695305/mobvoi-ticwatch-pro-5-enduro-black.jpg"
+                            target="_blank" rel="noopener noreferrer">Original photo ↗</a></div>
+                </div>
+            </article>
+        </div>
+        <p class="empty" id="empty" hidden>No models match your search. Try another brand or keyword.</p>
+        <section id="buying-guide" class="guide">
+            <div class="section-head">
+                <div>
+                    <h2>Buying guide</h2>
+                    <p>Shortlist by your priorities.</p>
+                </div>
+            </div>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h3>Best overall UAE option</h3>
+                    <p>Samsung Galaxy Watch9. Especially worth considering with a Galaxy smartphone; check the exact
+                        regional version.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Battery-first options</h3>
+                    <p>OnePlus Watch 4, Xiaomi Watch 5 or OPPO Watch X3. Compare smart-mode endurance and local
+                        warranty.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Google-first experience</h3>
+                    <p>Google Pixel Watch 5 or Pixel Watch 4. Check UAE warranty, regional health features and LTE
+                        support.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Premium traditional design</h3>
+                    <p>Samsung Galaxy Watch8 Classic, with a physical rotating bezel.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Outdoor and endurance</h3>
+                    <p>Samsung Galaxy Watch Ultra2. Check size, water-resistance conditions and sports features.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Value and smaller wrists</h3>
+                    <p>OnePlus Watch 3, Xiaomi Watch 2 or OPPO Watch X2 Mini. Check discounts and remaining update
+                        support.</p>
+                </div>
+            </div>
+        </section>
+        <aside class="note"><strong>Important buying information:</strong> Specifications are retained from the previous
+            catalogue; manufacturer links provide further details. Battery figures are manufacturer claims under
+            different conditions (AOD = always-on display, BT = Bluetooth, LTE = cellular). Check exact global Wear OS
+            model, phone compatibility, UAE availability, regional features, warranty and current prices before buying.
+            Product photos and the Lovosis logo are linked online and require internet access; some hosts may block
+            image loading. The logo source is the <a href="https://unv-ledmodules.com/partner" target="_blank"
+                rel="noopener">Lovosis partner listing</a>. This is a buying guide, not a statement that Lovosis sells
+            these watches.</aside>
+    </main>
+    <footer class="footer">
+        <div class="wrap"><span><strong>Lovosis Technology</strong> · Wear OS smartwatch catalogue
+                2026</span><span>Product trademarks and photographs belong to their respective owners. &nbsp; <a
+                    href="https://lovosis.com/" target="_blank" rel="noopener">lovosis.com ↗</a></span></div>
+    </footer>
+    <script>
+        const filters = [...document.querySelectorAll('.filter')]; const cards = [...document.querySelectorAll('.card')]; const search = document.getElementById('search'); let active = 'all'; function update() {const q = search.value.trim().toLowerCase(); let visible = 0; cards.forEach(card => {const match = (active === 'all' || card.dataset.brand === active) && card.textContent.toLowerCase().includes(q); card.hidden = !match; if (match) visible++}); document.getElementById('count').textContent = `Showing ${visible} of ${cards.length} models`; document.getElementById('empty').hidden = visible !== 0;} filters.forEach(button => button.addEventListener('click', () => {active = button.dataset.brand; filters.forEach(b => b.setAttribute('aria-pressed', String(b === button))); update()})); search.addEventListener('input', update);
+    </script>
+</body>
+
+</html>
